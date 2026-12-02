@@ -311,7 +311,7 @@ This lists the codes from the default algorithm (the preliminary infants algorit
 
 **Adult codes with no direct successor.** The updated algorithm removed the standalone digit-error, transposition, and swap detection steps, so these prior codes no longer occur: `Exclude-Adult-Hundreds` (+ `-RV`), `Exclude-Adult-Transpositions` (+ `-RV`), `Exclude-Adult-Swapped-Measurements`, and `Exclude-Adult-Possibly-Impacted-By-Weight-Cap`. A genuinely extreme value that one of these once flagged should still be excluded by the Evil Twins (`Exclude-Extreme`), hard-limit (`Exclude-Hard-Limit`), or trajectory (`Exclude-Pattern`) steps.
 
-**Child codes with no direct successor.** Unit-error and swap detection were removed from the algorithm, so these prior codes no longer occur: `Unit-Error-High`, `Unit-Error-Low`, `Unit-Error-Possible`, `Swapped-Measurements`. (An informational `unit_error_range` output column flags values consistent with a unit error, but the algorithm no longer corrects or excludes on that basis.)
+**Child codes with no direct successor.** Unit-error and swap detection were removed from the algorithm, so these prior codes no longer occur: `Unit-Error-High`, `Unit-Error-Low`, `Unit-Error-Possible`, `Swapped-Measurements`. (An informational `unit_error_range` output column flags values consistent with a unit error. For the most part, possible unit error evaluation is not used as a component of exclusion decisions. However, evaluation of whether a value is in the unit error range is used in the child Evil Twins step (Child Step 9). Note that the logic used for the `unit_error_range` column is different from the unit error identification and correction logic that was used in earlier versions of growthcleanr for pediatric data. The version 3 child algorithm does not use the old unit error logic, does not specifically exclude values as unit errors, and does not attempt to correct any unit errors.)
 
 ## New codes
 
@@ -408,7 +408,7 @@ Other options and improvements:
 - New [fact sheet](https://growthcleanr.org/growthcleanr-fact-sheet.pdf) and [researcher overview](https://growthcleanr.org/growthcleanr-researcher-overview.pdf).
 - Additional user support documentation, such as for the [command-line driver](https://growthcleanr.org/articles/command-line.html).
 - Expanded technical documentation; see `browseVignettes("growthcleanr")`.
-- A new vignette describes how AI assistance was used in growthcleanr development (`vignette("ai-role")`).
+- A new vignette describes the role of large language models (LLMs) in growthcleanr version 3 (`vignette("llm-role")`).
 - More guidance is in progress; see "Documentation in progress" in `vignette("new-start-here")`.
 
 # Other changes

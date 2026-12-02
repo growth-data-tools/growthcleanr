@@ -57,7 +57,7 @@ Eight columns, returned regardless of options. With `unit_error_range` (on by de
 
 ## 2. `unit_error_range` (on by default; set `unit_error_range = FALSE` to omit)
 
-Informational only — never affects `exclude` and is not in `exclude.levels`. **Not** included in `full_detail`; it has its own default-on switch. Real values from people with atypical growth (for example, extremely premature infants, severe obesity, some medical conditions) can fall in the unit-error range.
+Informational — the column itself never affects `exclude` and is not in `exclude.levels`, although the same unit-error check is one input to Evil Twins (Child Step 9, Adult Step 9Wa), where it can affect which value is excluded (see `vignette("algorithm-functions")`). **Not** included in `full_detail`; it has its own default-on switch. Real values from people with atypical growth (for example, extremely premature infants, severe obesity, some medical conditions) can fall in the unit-error range.
 
 | Column | Type | Values |
 |---|---|---|

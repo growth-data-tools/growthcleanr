@@ -49,7 +49,7 @@ articles:
       - configuration
       - utilities
       - testing
-      - ai-role
+      - llm-role
 
   - title: About
     contents:

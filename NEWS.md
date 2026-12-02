@@ -1,3 +1,7 @@
+# growthcleanr 3.0.1
+
+- Documentation corrections and updates.
+
 # growthcleanr 3.0.0
 
 growthcleanr 3.0.0 is a major update addressing usability, cleaning performance, customization, efficiency, and documentation. This changelog lists key changes. If you used an earlier version, start with `vignette("experienced-start-here")`, which explains how to update 2.2.3 code and describes all of these changes in more detail. For full documentation of current behavior, see the package vignettes (`browseVignettes("growthcleanr")`) and [growthcleanr.org](https://growthcleanr.org).

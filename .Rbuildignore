@@ -36,3 +36,4 @@ cran-comments.md
 ^man/figures/logo\.png$
 ^\.gitattributes$
 ^\.git-blame-ignore-revs$
+^\.git$

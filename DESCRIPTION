@@ -1,6 +1,6 @@
 Package: growthcleanr
 Title: Data Cleaner for Anthropometric Measurements
-Version: 3.0.0
+Version: 3.0.1
 Authors@R: c(
     person("Carrie", "Daymont", email = "cdaymont@pennstatehealth.psu.edu", role = c("cre", "aut", "cph")),
     person("Robert W", "Grundmeier", role = "aut"),

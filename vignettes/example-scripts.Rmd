@@ -399,6 +399,8 @@ fwrite(cleaned, "my_growth_data_cleaned.csv")
 
 growthcleanr cleans children and adults in the same run: by default, measurements at age 20 years and older are cleaned with the adult algorithm and younger measurements with the child algorithm. You do not have to split your data. Two settings you may want are where the child/adult boundary falls (`adult_cutpoint`, default 20, may be set between 18 and 20) and how strict the adult algorithm is (`adult_permissiveness`, default `"looser"` -- in general, `looser`/`loosest` flag fewer values and `tighter`/`tightest` flag more).
 
+**Choosing `adult_cutpoint`.** The child algorithm is designed primarily for people who are still growing in height, and the adult algorithm primarily for people who are no longer growing, although each can accommodate continued growth or its absence to some extent. Growth in height can stop in the later teenage years or the early twenties, so for a population there is no ideal age at which to switch from the child to the adult algorithm. `adult_cutpoint` defaults to 20 years because the CDC growth reference extends through age 20, which improves the assessment of people aged 18 to 20 who are still growing. However, the two algorithms are not yet integrated, and it is best to clean all of a person's measurements with one algorithm when possible. Therefore, for some studies, it is more important to have continuity of growth assessment from age 18 years onward. For example, in a study of adults that includes some people as young as 18 years, use `adult_cutpoint = 18`.
+
 ```r
 library(growthcleanr)
 library(data.table)
@@ -470,3 +472,15 @@ fwrite(bmiz, "my_growth_data_bmiz.csv")
 If you used column-name, `sex_coding`, or `param_coding` settings in `cleangrowth()`, give `longwide()` the same settings.
 
 </details>
+
+# Recording what you ran
+
+To describe your cleaning in a methods section, or to repeat it later, save a record of the run with your results:
+
+- **Your script, including the `cleangrowth()` call.** Settings you leave out take the defaults of the installed version, so the call is complete only together with the version.
+- **The growthcleanr version:** `packageVersion("growthcleanr")` and whether you installed from CRAN or GitHub. If you installed from GitHub, also record the commit, because installs from different commits can have the same version number: `packageDescription("growthcleanr")$RemoteSha`.
+- **Your R session:** `sessionInfo()` lists the R version and the versions of other packages.
+- **Console messages (optional).** A few details appear only in warnings, such as an adjusted `adult_cutpoint`, generated `id` values, or rows set aside before cleaning. Saving the console output can help if you need these later.
+- **A custom recentering table, if you used one.** Most users use the built-in table and need nothing extra. If you passed your own table to `sd.recenter`, save it, because the call records only its name.
+
+Settings that change how growthcleanr runs but not its results don't need to be reported: `parallel`, `cores`, `batch_size`, the checkpoint settings, and `quietly`.
